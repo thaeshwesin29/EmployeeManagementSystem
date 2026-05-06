@@ -1,0 +1,96 @@
+﻿@model EmployeesManagement.Models.Client
+
+@{
+    ViewData["Title"] = "Add New Client";
+}
+
+<div class="row">
+    <div class="col-xl-12 mx-auto">
+        <div class="card border-top border-0 border-4 border-info">
+            <div class="card-body">
+                <div class="border p-4 rounded">
+
+                    <div class="card-title d-flex align-items-center">
+                        <div>
+                            <i class="btn-xs bxs-user me-1 font-22 text-info"></i>
+                        </div>
+                        <h5 class="mb-0 text-info">Add New Client</h5>
+                    </div>
+
+                    <hr />
+                    <div class="col-md-12">
+                        <form asp-action="Create">
+                            <div class="row g-3">
+
+                                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                                <!-- Code -->
+                                <div class="form-group col-md-6">
+                                    <label asp-for="Code" class="control-label"></label>
+                                    <input asp-for="Code" class="form-control" />
+                                    <span asp-validation-for="Code" class="text-danger"></span>
+                                </div>
+
+                                <!-- Name -->
+                                <div class="form-group col-md-6">
+                                    <label asp-for="Name" class="control-label"></label>
+                                    <input asp-for="Name" class="form-control" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+
+                                <!-- Address -->
+                                <div class="form-group col-md-6">
+                                    <label asp-for="Address" class="control-label"></label>
+                                    <input asp-for="Address" class="form-control" />
+                                    <span asp-validation-for="Address" class="text-danger"></span>
+                                </div>
+
+                                <!-- Phone -->
+                                <div class="form-group col-md-6">
+                                    <label asp-for="PhoneNumber" class="control-label"></label>
+                                    <input asp-for="PhoneNumber" class="form-control" />
+                                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="form-group col-md-6">
+                                    <label asp-for="Email" class="control-label"></label>
+                                    <input asp-for="Email" class="form-control" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+
+                                <!-- Status -->
+                                <div class="form-group col-md-6">
+                                    <label asp-for="StatusId" class="control-label"></label>
+                                    <select asp-for="StatusId" class="form-control" asp-items="ViewBag.StatusId"></select>
+                                </div>
+
+                              
+                                <!-- Buttons -->
+                                <div class="form-group p-lg-5">
+                                    <div class="col-md-12">
+                                        <a asp-action="Index" class="btn btn-warning float-start">
+                                            <i class="bi bi-skip-backward-fill"></i> Back to List
+                                        </a>
+
+                                        <button type="submit" class="btn btn-primary float-end">
+                                            <i class="bi bi-save-fill"></i> Register Client
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
